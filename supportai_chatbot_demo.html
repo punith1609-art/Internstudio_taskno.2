@@ -1,0 +1,271 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);background:transparent}
+#shell{display:flex;height:560px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;background:var(--color-background-primary)}
+#sidebar{width:190px;background:var(--color-background-secondary);border-right:0.5px solid var(--color-border-tertiary);display:flex;flex-direction:column;padding:16px 12px;flex-shrink:0}
+.s-logo{display:flex;align-items:center;gap:8px;margin-bottom:24px}
+.s-logo-icon{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center}
+.s-logo-icon svg{width:18px;height:18px}
+.s-logo-text{font-size:15px;font-weight:500;color:var(--color-text-primary)}
+.s-nav{flex:1;display:flex;flex-direction:column;gap:2px}
+.s-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:var(--border-radius-md);font-size:13px;color:var(--color-text-secondary);cursor:pointer}
+.s-item svg{width:15px;height:15px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:2}
+.s-item.active{background:rgba(99,102,241,0.1);color:#6366f1}
+.s-foot{display:flex;flex-direction:column;gap:8px}
+.s-status{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--color-text-secondary);padding:0 2px}
+.s-dot{width:6px;height:6px;border-radius:50%;background:#22d3ee}
+.s-clear{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--color-text-secondary);padding:7px 10px;border-radius:var(--border-radius-md);cursor:pointer;border:0.5px solid transparent}
+.s-clear:hover{background:rgba(239,68,68,0.08);color:#f87171;border-color:rgba(239,68,68,0.2)}
+.s-clear svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2}
+#main{flex:1;display:flex;flex-direction:column;min-width:0}
+#hdr{height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:0.5px solid var(--color-border-tertiary);flex-shrink:0}
+.h-agent{display:flex;align-items:center;gap:10px}
+.h-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0}
+.h-avatar svg{width:22px;height:22px}
+.h-odot{position:absolute;bottom:0;right:0;width:9px;height:9px;border-radius:50%;background:#22d3ee;border:2px solid var(--color-background-primary)}
+.h-name{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.h-sub{font-size:11px;color:var(--color-text-secondary)}
+.h-lang{font-size:11px;font-weight:500;padding:3px 8px;border-radius:20px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);color:var(--color-text-secondary)}
+#msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth}
+#msgs::-webkit-scrollbar{width:3px}
+#msgs::-webkit-scrollbar-thumb{background:var(--color-border-tertiary);border-radius:2px}
+.mg{display:flex;align-items:flex-end;gap:8px}
+.mg.user{flex-direction:row-reverse}
+.av-sm{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.av-sm svg{width:18px;height:18px}
+.bstack{display:flex;flex-direction:column;gap:4px;max-width:72%}
+.mg.user .bstack{align-items:flex-end}
+.bubble{padding:10px 14px;border-radius:14px;font-size:13.5px;line-height:1.6;word-break:break-word}
+.bubble.bot{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);border-bottom-left-radius:3px}
+.bubble.user{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;border-bottom-right-radius:3px}
+.bubble.esc{background:rgba(239,68,68,0.07);border-color:rgba(239,68,68,0.2);color:var(--color-text-primary)}
+.btime{font-size:10px;color:var(--color-text-secondary);padding:0 3px}
+.itag{display:inline-flex;align-items:center;font-size:10px;padding:2px 7px;border-radius:20px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);color:var(--color-text-secondary);margin-top:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:5px 10px;border-radius:20px;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);color:var(--color-text-secondary);font-size:12px;cursor:pointer;transition:all 0.15s}
+.chip:hover{background:rgba(99,102,241,0.08);border-color:#6366f1;color:#6366f1}
+#typing{display:none;align-items:center;gap:8px;padding:0 16px 8px}
+#typing.on{display:flex}
+.tbub{display:flex;align-items:center;gap:6px;padding:9px 13px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:14px;border-bottom-left-radius:3px}
+.ttext{font-size:12px;color:var(--color-text-secondary);font-style:italic}
+.dots{display:flex;gap:3px}
+.dots span{width:5px;height:5px;border-radius:50%;background:#6366f1;animation:db 1.2s ease-in-out infinite}
+.dots span:nth-child(2){animation-delay:.2s}
+.dots span:nth-child(3){animation-delay:.4s}
+@keyframes db{0%,80%,100%{transform:scale(0.6);opacity:0.4}40%{transform:scale(1);opacity:1}}
+#ftr{padding:12px 16px;border-top:0.5px solid var(--color-border-tertiary);flex-shrink:0}
+#irow{display:flex;align-items:flex-end;gap:8px}
+#iwrap{flex:1;position:relative}
+#inp{width:100%;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:10px;padding:10px 42px 10px 14px;color:var(--color-text-primary);font-size:13.5px;line-height:1.5;max-height:100px;overflow-y:auto;font-family:var(--font-sans);resize:none}
+#inp:focus{outline:none;border-color:#6366f1;box-shadow:0 0 0 2px rgba(99,102,241,0.15)}
+#inp::placeholder{color:var(--color-text-secondary)}
+#cc{position:absolute;bottom:8px;right:10px;font-size:10px;color:var(--color-text-secondary);pointer-events:none}
+#sbtn{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;border:none;transition:all 0.15s}
+#sbtn:hover:not(:disabled){transform:translateY(-1px)}
+#sbtn:disabled{opacity:0.4;cursor:not-allowed}
+#sbtn svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2}
+#fnote{font-size:11px;color:var(--color-text-secondary);text-align:center;margin-top:8px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.mg{animation:fadeUp 0.3s ease}
+</style>
+
+<div id="shell">
+  <div id="sidebar">
+    <div class="s-logo">
+      <div class="s-logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      </div>
+      <span class="s-logo-text">SupportAI</span>
+    </div>
+    <div class="s-nav">
+      <div class="s-item active"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Live Chat</div>
+      <div class="s-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>History</div>
+      <div class="s-item"><svg viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10"/></svg>Analytics</div>
+    </div>
+    <div class="s-foot">
+      <div class="s-status"><span class="s-dot"></span>AI Online</div>
+      <div class="s-clear" id="clearBtn"><svg viewBox="0 0 24 24"><polyline points="3,6 5,6 21,6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg>Clear chat</div>
+    </div>
+  </div>
+  <div id="main">
+    <div id="hdr">
+      <div class="h-agent">
+        <div class="h-avatar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><rect x="3" y="8" width="18" height="11" rx="3"/><circle cx="9" cy="13" r="1.5" fill="white" stroke="none"/><circle cx="15" cy="13" r="1.5" fill="white" stroke="none"/><path d="M12 4a2 2 0 100 4" stroke-linecap="round"/></svg>
+          <span class="h-odot"></span>
+        </div>
+        <div>
+          <div class="h-name">Aria</div>
+          <div class="h-sub" id="hstat">Online · replies instantly</div>
+        </div>
+      </div>
+      <span class="h-lang" id="langBadge">EN</span>
+    </div>
+    <div id="msgs"></div>
+    <div id="typing">
+      <div class="av-sm"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><rect x="3" y="8" width="18" height="11" rx="3"/><circle cx="9" cy="13" r="1.5" fill="white" stroke="none"/><circle cx="15" cy="13" r="1.5" fill="white" stroke="none"/></svg></div>
+      <div class="tbub"><span class="ttext">Aria is typing</span><div class="dots"><span></span><span></span><span></span></div></div>
+    </div>
+    <div id="ftr">
+      <div id="irow">
+        <div id="iwrap">
+          <textarea id="inp" rows="1" maxlength="300" placeholder="Type your message… (Enter to send)"></textarea>
+          <span id="cc">0/300</span>
+        </div>
+        <button id="sbtn" disabled>
+          <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9" fill="white" stroke="none"/></svg>
+        </button>
+      </div>
+      <div id="fnote">SupportAI demo &middot; <span id="mcnt">0 messages</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const INTENTS = [
+  {tag:"greeting",patterns:["hi","hello","hey","good morning","good afternoon","howdy","greetings","hola","what's up","sup"],responses:["Hello! Welcome to SupportAI. How can I help you today?","Hi there! I'm here to help. What can I assist you with?","Hey! Great to see you. What can I do for you?"]},
+  {tag:"goodbye",patterns:["bye","goodbye","see you","later","quit","exit","thanks bye","that's all","adios"],responses:["Goodbye! Have a wonderful day!","See you later! Don't hesitate to reach out if you need help.","Take care! We're always here when you need us."]},
+  {tag:"pricing",patterns:["price","pricing","cost","how much","fee","subscription","plan","plans","charges","billing","payment","pay","rate","cuanto","precio"],responses:["We offer three plans:\n\n💰 Basic – $9/month: 5 users, 10GB storage\n🚀 Pro – $29/month: 25 users, 100GB storage\n🏢 Enterprise – Custom pricing: unlimited users\n\nAll plans include a 14-day free trial!"]},
+  {tag:"refund",patterns:["refund","money back","cancel subscription","get my money","refund policy","return","chargeback","reembolso"],responses:["Our refund policy:\n\n✅ Full refund within 14 days of purchase\n✅ Pro-rated refund for annual plans cancelled mid-term\n✅ No questions asked for first-time requests\n\nEmail billing@support.com with your order ID to get started."]},
+  {tag:"delivery",patterns:["delivery","shipping","order status","track","tracking","where is my order","when will arrive","dispatch","ship","envio"],responses:["Delivery options:\n\n📦 Standard: 5–7 business days (Free)\n⚡ Express: 2–3 business days ($9.99)\n🚀 Overnight: Next business day ($19.99)\n\nTrack your order at track.support.com using your order ID."]},
+  {tag:"login_issue",patterns:["can't login","login problem","forgot password","reset password","can't sign in","account locked","password not working","login error","password"],responses:["Let's get you back in!\n\n1️⃣ Click 'Forgot Password' on the login page\n2️⃣ Enter your registered email\n3️⃣ Check your inbox for a reset link (check spam!)\n4️⃣ Click the link within 15 minutes\n\nAccount locked? It unlocks automatically after 30 minutes."]},
+  {tag:"app_not_working",patterns:["app not working","app crashed","not working","broken","bug","error","crash","won't load","not loading","freezing","stuck","slow"],responses:["Let's troubleshoot!\n\n🔄 Step 1: Force close the app and reopen\n🌐 Step 2: Check your internet connection\n🗑️ Step 3: Clear app cache (Settings → App → Clear Cache)\n📱 Step 4: Update to the latest version\n🔁 Step 5: Restart your device\n\nStill broken? Tell me your device type and the error message."]},
+  {tag:"product_info",patterns:["what is your product","tell me about","features","what can you do","capabilities","what do you offer","services","product info","product"],responses:["We offer SupportAI Platform – an all-in-one support solution!\n\n✨ AI-powered chatbot\n📊 Real-time analytics\n🎫 Smart ticket management\n📧 Multi-channel support (email, chat, social)\n🔗 100+ integrations\n📱 Mobile apps for iOS & Android"]},
+  {tag:"contact_support",patterns:["contact","talk to human","speak to agent","human agent","real person","customer service","phone number","email support","live chat"],responses:["Our team is ready to help!\n\n📧 Email: support@supportai.com\n📞 Phone: +1 (800) 123-4567 (Mon–Fri 9AM–6PM EST)\n💬 Live Chat on our website\n🎫 Tickets: portal.support.com\n\nAverage chat wait: under 2 minutes."]},
+  {tag:"account_setup",patterns:["setup account","create account","register","sign up","new account","how to start","getting started","onboarding"],responses:["Getting started is easy!\n\n1️⃣ Visit app.supportai.com/register\n2️⃣ Enter your email & create a password\n3️⃣ Verify your email\n4️⃣ Complete your profile (2 min)\n5️⃣ Choose your plan (14-day free trial!)\n\nYou'll be up and running in under 5 minutes!"]},
+  {tag:"data_security",patterns:["security","privacy","data safe","gdpr","encryption","secure","protect","compliance","iso"],responses:["Your data security is our top priority!\n\n🛡️ 256-bit AES encryption (at rest & in transit)\n🔐 Two-factor authentication (2FA)\n✅ GDPR, HIPAA & SOC 2 Type II compliant\n🌍 ISO 27001 certified\n🔍 Regular third-party security audits\n\nWe never sell your data. Ever."]},
+  {tag:"integration",patterns:["integrate","integration","connect","api","webhook","zapier","slack","salesforce","plugin","third party"],responses:["We support 100+ integrations!\n\n💬 Slack, Microsoft Teams\n📧 Gmail, Outlook\n💼 Salesforce, HubSpot\n🛒 Shopify, WooCommerce\n📊 Jira, Trello, Asana\n🔧 Zapier (5000+ apps)\n\nSetup takes under 10 minutes with our no-code connector."]},
+  {tag:"thanks",patterns:["thank you","thanks","thank you so much","great","helpful","awesome","perfect","got it","understood","gracias"],responses:["You're welcome! Is there anything else I can help you with?","Happy to help! Let me know if you have other questions.","Anytime! That's what I'm here for."]}
+];
+
+const ES_MAP={"hola":"hello","gracias":"thank you","precio":"price","precios":"pricing","reembolso":"refund","entrega":"delivery","envío":"shipping","contraseña":"password","cuenta":"account","aplicación":"app","problema":"problem","soporte":"support","contacto":"contact","seguridad":"security","integración":"integration","adios":"goodbye","cuánto":"how much","plan":"plan","planes":"plans","no funciona":"not working"};
+const STOP=new Set(["i","me","my","we","our","you","your","it","its","the","a","an","is","are","was","were","be","been","have","has","do","does","did","will","would","can","could","should","may","might","to","of","in","on","at","by","for","with","from","up","out","so","if","or","and","but","not","no","am"]);
+
+function stem(w){const sfx=["ing","ed","tion","ness","ment","able","ible","er","est","ly","s"];for(const s of sfx)if(w.endsWith(s)&&w.length-s.length>=3)return w.slice(0,-s.length);return w}
+function tokenize(t){return t.toLowerCase().replace(/[^\w\s']/g," ").split(/\s+/).filter(w=>!STOP.has(w)&&w.length>1).map(stem)}
+function detectLang(t){const l=t.toLowerCase();for(const k of Object.keys(ES_MAP))if(l.includes(k))return"es";return"en"}
+function toEn(t){let l=t.toLowerCase();for(const[es,en]of Object.entries(ES_MAP))l=l.replace(new RegExp(es,"g"),en);return l}
+
+function predict(msg){
+  const lang=detectLang(msg);
+  const text=lang==="es"?toEn(msg):msg;
+  const tokens=tokenize(text);
+  if(!tokens.length)return{tag:"unknown",conf:0,lang};
+  let best=0,bestTag="unknown";
+  for(const intent of INTENTS){
+    const ptoks=tokenize(intent.patterns.join(" "));
+    const setA=new Set(tokens),setB=new Set(ptoks);
+    const inter=[...setA].filter(x=>setB.has(x)).length;
+    const union=new Set([...setA,...setB]).size;
+    const jac=union?inter/union:0;
+    const overlap=inter*0.15;
+    const score=Math.min(jac+overlap,1);
+    if(score>best){best=score;bestTag=intent.tag}
+  }
+  return{tag:bestTag,conf:best,lang};
+}
+
+function getResponse(msg){
+  const{tag,conf,lang}=predict(msg);
+  if(tag==="unknown"||conf<0.06){
+    return{text:lang==="es"?"Lo siento, no entendí eso. Déjame conectarte con un agente humano. 🧑‍💼":"I'm sorry, I didn't quite understand that. Let me connect you to a human agent. 🧑‍💼",intent:"fallback",conf,lang,esc:true};
+  }
+  const intent=INTENTS.find(i=>i.tag===tag);
+  const text=intent.responses[Math.floor(Math.random()*intent.responses.length)];
+  return{text,intent:tag,conf,lang,esc:false};
+}
+
+const msgs=document.getElementById("msgs");
+const inp=document.getElementById("inp");
+const sbtn=document.getElementById("sbtn");
+const typing=document.getElementById("typing");
+const hstat=document.getElementById("hstat");
+const langBadge=document.getElementById("langBadge");
+const cc=document.getElementById("cc");
+const mcnt=document.getElementById("mcnt");
+const clearBtn=document.getElementById("clearBtn");
+let count=0,busy=false;
+
+function now(){return new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}
+
+function botAvatar(){return`<div class="av-sm"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><rect x="3" y="8" width="18" height="11" rx="3"/><circle cx="9" cy="13" r="1.5" fill="white" stroke="none"/><circle cx="15" cy="13" r="1.5" fill="white" stroke="none"/></svg></div>`}
+
+function renderText(t){
+  return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/\*\*(.*?)\*\*/g,"<strong>$1</strong>")
+    .replace(/\n/g,"<br>");
+}
+
+function addMsg(role,text,meta={}){
+  const g=document.createElement("div");
+  g.className="mg "+(role==="user"?"user":"bot");
+  const escClass=meta.esc?" esc":"";
+  if(role==="bot"){
+    g.innerHTML=botAvatar()+`<div class="bstack"><div class="bubble bot${escClass}">${renderText(text)}</div>${meta.intent&&meta.intent!=="fallback"?`<span class="itag">#${meta.intent} ${Math.round((meta.conf||0)*100)}%</span>`:""}<span class="btime">${now()}</span></div>`;
+  }else{
+    g.innerHTML=`<div class="bstack"><div class="bubble user">${text.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</div><span class="btime">${now()}</span></div>`;
+  }
+  msgs.appendChild(g);
+  msgs.scrollTop=msgs.scrollHeight;
+  count++;
+  mcnt.textContent=count+" message"+(count!==1?"s":"");
+}
+
+function addChips(){
+  const g=document.createElement("div");
+  g.className="mg bot";
+  g.innerHTML=botAvatar()+`<div class="bstack"><div class="bubble bot"><div class="chips">
+    <div class="chip" data-m="What are your pricing plans?">💰 Pricing</div>
+    <div class="chip" data-m="I need a refund">💳 Refund</div>
+    <div class="chip" data-m="Track my delivery">📦 Delivery</div>
+    <div class="chip" data-m="I can't login to my account">🔑 Login help</div>
+    <div class="chip" data-m="Tell me about your product">ℹ️ Product</div>
+    <div class="chip" data-m="The app is not working">🛠️ Troubleshoot</div>
+  </div></div><span class="btime">${now()}</span></div>`;
+  msgs.appendChild(g);
+}
+
+function showTyping(on){
+  typing.classList.toggle("on",on);
+  hstat.textContent=on?"Typing…":"Online · replies instantly";
+  if(on)msgs.scrollTop=msgs.scrollHeight;
+}
+
+async function send(text){
+  if(!text||!text.trim()||busy)return;
+  busy=true;sbtn.disabled=true;
+  addMsg("user",text);
+  inp.value="";inp.style.height="auto";cc.textContent="0/300";
+  showTyping(true);
+  await new Promise(r=>setTimeout(r,800+Math.random()*800));
+  const res=getResponse(text);
+  showTyping(false);
+  langBadge.textContent=res.lang==="es"?"ES":"EN";
+  addMsg("bot",res.text,res);
+  if(res.esc)setTimeout(()=>addMsg("bot","🧑‍💼 Connecting you to a support agent… Please hold.",{intent:"system"}),1200);
+  busy=false;
+  inp.value.trim()?sbtn.removeAttribute("disabled"):sbtn.setAttribute("disabled","");
+  inp.focus();
+}
+
+msgs.addEventListener("click",e=>{
+  const c=e.target.closest(".chip");
+  if(c)send(c.dataset.m);
+});
+inp.addEventListener("input",()=>{
+  inp.style.height="auto";inp.style.height=Math.min(inp.scrollHeight,100)+"px";
+  const l=inp.value.length;cc.textContent=l+"/300";
+  l&&!busy?sbtn.removeAttribute("disabled"):sbtn.setAttribute("disabled","");
+});
+inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send(inp.value)}});
+sbtn.addEventListener("click",()=>send(inp.value));
+clearBtn.addEventListener("click",()=>{
+  msgs.innerHTML="";count=0;mcnt.textContent="0 messages";langBadge.textContent="EN";
+  addMsg("bot","Chat cleared! How can I help you?");addChips();
+});
+
+addMsg("bot","Hi! I'm Aria, your AI support assistant. What can I help you with today?");
+addChips();
+inp.focus();
+</script>

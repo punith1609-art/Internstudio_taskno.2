@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SupportAI — Customer Support</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- ── Background decoration ─────────────────────────── -->
+  <div class="bg-orb bg-orb--1"></div>
+  <div class="bg-orb bg-orb--2"></div>
+  <div class="bg-orb bg-orb--3"></div>
+
+  <!-- ── App shell ─────────────────────────────────────── -->
+  <div class="app-shell">
+
+    <!-- Sidebar / branding -->
+    <aside class="sidebar">
+      <div class="sidebar__logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="20" fill="url(#logoGrad)"/>
+            <path d="M12 16c0-2.21 1.79-4 4-4h8c2.21 0 4 1.79 4 4v6c0 2.21-1.79 4-4 4h-2l-4 4v-4h-2c-2.21 0-4-1.79-4-4v-6z" fill="white"/>
+            <circle cx="16" cy="19" r="1.5" fill="#6366f1"/>
+            <circle cx="20" cy="19" r="1.5" fill="#6366f1"/>
+            <circle cx="24" cy="19" r="1.5" fill="#6366f1"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6366f1"/>
+                <stop offset="1" stop-color="#8b5cf6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">SupportAI</span>
+      </div>
+
+      <nav class="sidebar__nav">
+        <div class="nav-item nav-item--active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          <span>Live Chat</span>
+        </div>
+        <div class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          <span>History</span>
+        </div>
+        <div class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          <span>Analytics</span>
+        </div>
+        <div class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.58-7 8-7s8 3 8 7"/></svg>
+          <span>Profile</span>
+        </div>
+      </nav>
+
+      <div class="sidebar__footer">
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          <span>AI Online</span>
+        </div>
+        <button class="clear-btn" id="clearHistoryBtn" title="Clear chat history">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3,6 5,6 21,6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6m4-6v6"/><path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg>
+          Clear Chat
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main chat panel -->
+    <main class="chat-panel">
+
+      <!-- Header -->
+      <header class="chat-header">
+        <div class="agent-info">
+          <div class="avatar avatar--bot">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="18" cy="18" r="18" fill="url(#avatarGrad)"/>
+              <rect x="10" y="12" width="16" height="12" rx="3" fill="white" opacity="0.9"/>
+              <circle cx="15" cy="18" r="1.5" fill="#6366f1"/>
+              <circle cx="21" cy="18" r="1.5" fill="#6366f1"/>
+              <rect x="13" y="24" width="10" height="2" rx="1" fill="white" opacity="0.7"/>
+              <circle cx="18" cy="9" r="2" fill="white" opacity="0.8"/>
+              <defs>
+                <linearGradient id="avatarGrad" x1="0" y1="0" x2="36" y2="36">
+                  <stop stop-color="#6366f1"/>
+                  <stop offset="1" stop-color="#8b5cf6"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <span class="online-dot"></span>
+          </div>
+          <div class="agent-text">
+            <span class="agent-name">Aria</span>
+            <span class="agent-status" id="agentStatus">Online · Typically replies instantly</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="lang-badge" id="langBadge">🇬🇧 EN</div>
+          <button class="header-btn" title="Minimize">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Messages container -->
+      <section class="messages-area" id="messagesArea">
+
+        <!-- Welcome message (static, not from API) -->
+        <div class="message-group message-group--bot" id="welcomeGroup">
+          <div class="avatar avatar--sm avatar--bot">
+            <svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="18" fill="url(#ag2)"/><rect x="10" y="12" width="16" height="12" rx="3" fill="white" opacity="0.9"/><circle cx="15" cy="18" r="1.5" fill="#6366f1"/><circle cx="21" cy="18" r="1.5" fill="#6366f1"/><defs><linearGradient id="ag2" x1="0" y1="0" x2="36" y2="36"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs></svg>
+          </div>
+          <div class="bubble-stack">
+            <div class="bubble bubble--bot">
+              👋 Hi! I'm <strong>Aria</strong>, your AI support assistant. I can help you with:
+            </div>
+            <div class="bubble bubble--bot">
+              <div class="quick-topics">
+                <button class="topic-chip" data-msg="What are your pricing plans?">💰 Pricing</button>
+                <button class="topic-chip" data-msg="I need a refund">💳 Refund</button>
+                <button class="topic-chip" data-msg="Track my delivery">📦 Delivery</button>
+                <button class="topic-chip" data-msg="I can't login to my account">🔑 Login Help</button>
+                <button class="topic-chip" data-msg="Tell me about your product">ℹ️ Product Info</button>
+                <button class="topic-chip" data-msg="The app is not working">🛠️ Troubleshoot</button>
+              </div>
+            </div>
+            <span class="msg-time">Just now</span>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Typing indicator (hidden by default) -->
+      <div class="typing-indicator" id="typingIndicator" aria-hidden="true">
+        <div class="avatar avatar--sm avatar--bot">
+          <svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="18" fill="url(#ag3)"/><rect x="10" y="12" width="16" height="12" rx="3" fill="white" opacity="0.9"/><circle cx="15" cy="18" r="1.5" fill="#6366f1"/><circle cx="21" cy="18" r="1.5" fill="#6366f1"/><defs><linearGradient id="ag3" x1="0" y1="0" x2="36" y2="36"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs></svg>
+        </div>
+        <div class="typing-bubble">
+          <span class="typing-text">Aria is typing</span>
+          <span class="dot-pulse">
+            <span></span><span></span><span></span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Input area -->
+      <footer class="chat-footer">
+        <div class="input-row">
+          <div class="input-wrapper">
+            <textarea
+              id="messageInput"
+              placeholder="Type your message… (Enter to send, Shift+Enter for new line)"
+              rows="1"
+              maxlength="500"
+              aria-label="Chat message input"
+            ></textarea>
+            <span class="char-count" id="charCount">0/500</span>
+          </div>
+          <button class="send-btn" id="sendBtn" aria-label="Send message" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"/>
+              <polygon points="22,2 15,22 11,13 2,9"/>
+            </svg>
+          </button>
+        </div>
+        <p class="footer-note">Protected by SupportAI · <span id="msgCountLabel">0 messages</span></p>
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
